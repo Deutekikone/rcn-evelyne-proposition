@@ -1,0 +1,556 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>evelyne. × RCN — Le Partenariat 2026</title>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;500;600;700;800&family=Lato:ital,wght@0,300;0,400;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+:root{
+  --og:#F0531C;--og-d:#C13C0E;--og-l:#FF7A45;
+  --ink:#0B0A09;--ink2:#161311;--wh:#FFFFFF;--off:#F4F1EB;
+  --mut:#7C7770;--mut-d:#4A4642;
+  --sora:'Sora',sans-serif;--lato:'Lato',sans-serif;
+  --pad:clamp(1.25rem,4vw,4.5rem);
+}
+body{font-family:var(--lato);background:var(--ink);color:var(--wh);overflow-x:hidden;-webkit-font-smoothing:antialiased}
+::selection{background:var(--og);color:#fff}
+svg{display:block;max-width:100%}
+
+/* NAV */
+.nav{position:fixed;inset:0 0 auto 0;z-index:200;height:62px;display:flex;align-items:center;justify-content:space-between;padding:0 var(--pad);transition:background .4s,backdrop-filter .4s}
+.nav.on{background:rgba(11,10,9,.9);backdrop-filter:blur(18px)}
+.nav-b{display:flex;align-items:center;gap:.7rem;text-decoration:none}
+.nav-ev{font-family:var(--sora);font-weight:700;font-size:1.05rem;color:#fff;letter-spacing:-.02em}
+.nav-ev i{color:var(--og);font-style:normal}
+.nav-m{display:flex;gap:2.2rem;list-style:none}
+.nav-m a{font-family:var(--sora);font-size:.64rem;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:rgba(255,255,255,.55);text-decoration:none;transition:color .2s}
+.nav-m a:hover{color:var(--og)}
+.nav-bg{display:none;background:none;border:0;color:#fff;font-size:1.5rem;cursor:pointer}
+
+/* HERO — diagonale broadcast */
+.hero{min-height:100svh;position:relative;overflow:hidden;display:flex;flex-direction:column;justify-content:flex-end}
+.hero-bg{position:absolute;inset:0;background:
+  radial-gradient(ellipse 55% 65% at 85% 22%,rgba(240,83,28,.34) 0%,transparent 56%),
+  radial-gradient(ellipse 45% 50% at 5% 90%,rgba(193,60,14,.2) 0%,transparent 52%),
+  linear-gradient(160deg,#0B0A09 0%,#1B0E05 45%,#0B0A09 100%)}
+/* bande diagonale orange signature */
+.hero-slash{position:absolute;top:0;right:0;width:48%;height:100%;background:linear-gradient(135deg,transparent 0%,transparent 38%,rgba(240,83,28,.08) 38%,rgba(240,83,28,.08) 41%,transparent 41%);pointer-events:none}
+.hero-slash2{position:absolute;top:0;right:8%;bottom:0;width:2px;background:linear-gradient(180deg,transparent,var(--og),transparent);transform:skewX(-12deg);opacity:.6}
+.hero-seats{display:none}
+.hero-top{position:relative;z-index:3;display:flex;justify-content:space-between;padding:5.5rem var(--pad) 0;flex-wrap:wrap;gap:1rem}
+.hero-tag{font-family:var(--sora);font-size:.64rem;font-weight:600;letter-spacing:.22em;text-transform:uppercase;color:var(--og)}
+.hero-tag span{display:block;color:rgba(255,255,255,.4);margin-top:.35rem}
+.hero-ed{font-family:var(--sora);font-size:.64rem;font-weight:600;letter-spacing:.22em;text-transform:uppercase;color:rgba(255,255,255,.4);text-align:right}
+.hero-core{position:relative;z-index:3;flex:1;display:flex;align-items:center;padding:2rem var(--pad)}
+.hero-h1{font-family:var(--sora);font-weight:800;font-size:clamp(3rem,10.5vw,10rem);line-height:.82;letter-spacing:-.05em;text-transform:uppercase}
+.hero-h1 .a{color:#fff}
+.hero-h1 .b{color:transparent;-webkit-text-stroke:1.5px rgba(255,255,255,.45);text-stroke:1.5px rgba(255,255,255,.45)}
+.hero-h1 .c{color:var(--og)}
+.hero-bot{position:relative;z-index:3;display:flex;justify-content:space-between;align-items:flex-end;gap:2rem;padding:0 var(--pad) 2.5rem;flex-wrap:wrap}
+.hero-lede{font-size:clamp(1rem,1.5vw,1.15rem);font-weight:300;color:rgba(255,255,255,.6);line-height:1.65;max-width:360px}
+.hero-cta{display:flex;gap:.7rem;flex-wrap:wrap}
+.btn{font-family:var(--sora);font-size:.7rem;font-weight:600;letter-spacing:.1em;text-transform:uppercase;padding:.95rem 2rem;text-decoration:none;transition:transform .15s,background .2s,color .2s,border-color .2s;white-space:nowrap;border-radius:2px}
+.btn-og{background:var(--og);color:#fff}.btn-og:hover{background:var(--og-l);transform:translateY(-2px)}
+.btn-l{border:1px solid rgba(255,255,255,.25);color:#fff}.btn-l:hover{border-color:var(--og);color:var(--og)}
+/* scoreboard bar */
+.score{position:relative;z-index:3;display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid rgba(255,255,255,.1)}
+.score-c{padding:1.4rem var(--pad);border-right:1px solid rgba(255,255,255,.08);display:flex;flex-direction:column;gap:.2rem}
+.score-c:last-child{border-right:none}
+.score-c:nth-child(n+2){padding-left:1.5rem}
+.score-n{font-family:var(--sora);font-weight:800;font-size:clamp(1.8rem,3.5vw,2.6rem);line-height:1;letter-spacing:-.04em;color:var(--og)}
+.score-l{font-family:var(--sora);font-size:.6rem;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:rgba(255,255,255,.4)}
+
+/* LOCKUP */
+.lock{background:var(--ink2);padding:clamp(2rem,3.5vw,3rem) var(--pad);border-top:1px solid rgba(255,255,255,.06)}
+.lock-in{display:flex;align-items:center;justify-content:center;gap:clamp(1.5rem,5vw,4rem);flex-wrap:wrap}
+.lock-x{font-family:var(--sora);font-weight:300;font-size:1.5rem;color:rgba(255,255,255,.2)}
+
+/* SECTION */
+.sec{padding:clamp(3rem,5vw,4.5rem) var(--pad);position:relative}
+.sec>*{max-width:1180px;margin-left:auto;margin-right:auto}
+.mani-ghost,.hero-slash,.hero-slash2{max-width:none}
+.paper{background:var(--off);color:var(--ink)}
+.dark{background:var(--ink)}.dark2{background:var(--ink2)}
+.eb{display:flex;align-items:center;gap:.6rem;font-family:var(--sora);font-size:.64rem;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--og);margin-bottom:1.2rem}
+.eb::before{content:'';width:2.5rem;height:2px;background:var(--og);transform:skewX(-20deg)}
+.tt{font-family:var(--sora);font-weight:800;font-size:clamp(2rem,4.6vw,3.7rem);line-height:.98;letter-spacing:-.04em}
+.tt .og{color:var(--og)}
+.ld{font-size:clamp(.98rem,1.4vw,1.1rem);line-height:1.7;color:var(--mut-d);max-width:46ch}
+.dark .ld,.dark2 .ld{color:rgba(255,255,255,.55)}
+
+/* MANIFESTE */
+.mani{display:grid;grid-template-columns:1.25fr 1fr;gap:clamp(2rem,6vw,6rem);align-items:center;position:relative;z-index:2}
+.mani-q{font-family:var(--sora);font-weight:700;font-size:clamp(1.8rem,3.6vw,3rem);line-height:1.1;letter-spacing:-.025em}
+.mani-q em{font-style:normal;color:var(--og)}
+.mani-cite{display:block;margin-top:1.75rem;font-size:.8rem;color:rgba(255,255,255,.32)}
+.mani-b p{font-size:1rem;line-height:1.8;color:rgba(255,255,255,.6);margin-bottom:1.2rem}
+.mani-b strong{color:#fff;font-weight:700}
+.mani-ghost{position:absolute;top:-1rem;right:var(--pad);font-family:var(--sora);font-weight:800;font-size:clamp(7rem,16vw,15rem);line-height:.8;color:transparent;-webkit-text-stroke:1.5px rgba(240,83,28,.22);text-stroke:1.5px rgba(240,83,28,.22);z-index:0;pointer-events:none}
+
+/* CONTEXTE — bandes scoreboard */
+.ctx-h{max-width:60ch;margin-bottom:clamp(1.75rem,3vw,2.5rem)}
+.ctx-rows{border-top:3px solid var(--ink)}
+.ctx-r{display:grid;grid-template-columns:clamp(5rem,16vw,11rem) 1fr auto;gap:clamp(1rem,3vw,2.5rem);align-items:center;padding:clamp(1.5rem,3vw,2.4rem) 0;border-bottom:1px solid rgba(11,10,9,.12);transition:background .25s,padding-left .25s}
+.ctx-r:hover{background:rgba(240,83,28,.04);padding-left:1rem}
+.ctx-n{font-family:var(--sora);font-weight:800;font-size:clamp(3rem,8vw,6rem);line-height:.8;letter-spacing:-.06em;color:var(--og)}
+.ctx-u{font-family:var(--sora);font-weight:700;font-size:clamp(.98rem,2vw,1.25rem);margin-bottom:.3rem}
+.ctx-d{font-size:.9rem;color:var(--mut-d);line-height:1.5;max-width:44ch}
+.ctx-t{font-family:var(--sora);font-size:.6rem;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--og);white-space:nowrap;text-align:right}
+
+/* AGENCE */
+.ag{display:grid;grid-template-columns:1fr 1.1fr;gap:clamp(2.5rem,7vw,7rem);align-items:start}
+.ag-p{padding:clamp(1.2rem,2.5vw,1.7rem) 0;border-top:1px solid rgba(255,255,255,.1);display:grid;grid-template-columns:auto 1fr;gap:1.4rem;align-items:baseline;transition:border-color .25s}
+.ag-p:hover{border-color:var(--og)}
+.ag-pn{font-family:var(--sora);font-weight:700;font-size:.78rem;color:var(--og)}
+.ag-pt{font-family:var(--sora);font-weight:600;font-size:1.05rem;margin-bottom:.35rem}
+.ag-pb{font-size:.9rem;color:rgba(255,255,255,.5);line-height:1.6}
+
+/* BENCHMARK */
+.bk{display:grid;grid-template-columns:repeat(3,1fr);margin-top:clamp(2.5rem,5vw,4rem);border-top:3px solid rgba(255,255,255,.14)}
+.bk-c{padding:clamp(2rem,4vw,3rem) clamp(1.25rem,2.5vw,2rem);border-right:1px solid rgba(255,255,255,.08);transition:background .25s}
+.bk-c:last-child{border-right:none}.bk-c:hover{background:rgba(240,83,28,.06)}
+.bk-tag{font-family:var(--sora);font-size:.6rem;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--og);margin-bottom:1rem}
+.bk-n{font-family:var(--sora);font-weight:800;font-size:clamp(3.5rem,8vw,6rem);line-height:.8;letter-spacing:-.06em;color:var(--og);margin-bottom:.5rem}
+.bk-ns{font-size:.76rem;color:rgba(255,255,255,.4);margin-bottom:1.4rem}
+.bk-t{font-family:var(--sora);font-weight:600;font-size:1rem;margin-bottom:.6rem;line-height:1.25}
+.bk-b{font-size:.86rem;color:rgba(255,255,255,.5);line-height:1.6}
+
+/* BLEED */
+.bleed{height:clamp(38vh,55vw,58vh);position:relative;overflow:hidden;display:flex;align-items:flex-end;background:var(--ink)}
+.bleed-s{position:absolute;inset:0;background:
+  radial-gradient(ellipse 60% 75% at 50% 22%,rgba(240,83,28,.3) 0%,rgba(240,83,28,.07) 42%,transparent 68%),
+  radial-gradient(ellipse 120% 60% at 50% 100%,rgba(11,10,9,.96) 0%,transparent 56%),
+  linear-gradient(165deg,#0B0A09,#1B0E05 45%,#0B0A09)}
+.bleed-seats{display:none}
+.bleed-beam{position:absolute;top:0;width:2px;height:72%;background:linear-gradient(180deg,rgba(255,238,200,.22),transparent);box-shadow:0 0 26px 7px rgba(255,200,100,.07)}
+.bleed-cap{position:relative;z-index:2;width:100%;padding:0 var(--pad) clamp(2rem,4vw,3rem);display:flex;justify-content:space-between;align-items:flex-end;gap:1.5rem;flex-wrap:wrap}
+.bleed-tag{font-family:var(--sora);font-size:.62rem;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:rgba(255,255,255,.4)}
+.bleed-line{font-family:var(--sora);font-weight:700;font-size:clamp(1.4rem,3.2vw,2.4rem);letter-spacing:-.03em;color:var(--og)}
+
+/* DISPOSITIF */
+.dh{display:grid;grid-template-columns:1.2fr 1fr;gap:clamp(2rem,6vw,5rem);align-items:end;margin-bottom:clamp(2rem,3.5vw,3rem)}
+.cpt{display:grid;grid-template-columns:1fr 1fr;gap:clamp(2rem,5vw,4rem);align-items:center;padding:clamp(2rem,3.5vw,3rem) 0;border-top:1px solid rgba(255,255,255,.1)}
+.cpt.flip{direction:rtl}.cpt.flip>*{direction:ltr}
+.cpt-n{font-family:var(--sora);font-weight:800;font-size:clamp(4rem,10vw,8rem);line-height:.78;letter-spacing:-.06em;color:transparent;-webkit-text-stroke:1.5px var(--og);text-stroke:1.5px var(--og);margin-bottom:1rem}
+.cpt-tag{font-family:var(--sora);font-size:.62rem;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:var(--og);margin-bottom:1rem}
+.cpt-t{font-family:var(--sora);font-weight:800;font-size:clamp(1.6rem,3.2vw,2.2rem);letter-spacing:-.03em;line-height:1.05;margin-bottom:1rem}
+.cpt-d{font-size:.95rem;color:rgba(255,255,255,.55);line-height:1.7;margin-bottom:1.7rem}
+.cpt-l{list-style:none;display:flex;flex-direction:column;gap:.6rem}
+.cpt-l li{display:flex;gap:.7rem;align-items:baseline;font-size:.9rem;color:rgba(255,255,255,.6);line-height:1.5}
+.cpt-l li::before{content:'';width:6px;height:6px;background:var(--og);flex-shrink:0;transform:translateY(-1px) skewX(-15deg)}
+.cpt-v{display:flex;flex-direction:column;border-left:2px solid var(--og);padding-left:clamp(1.5rem,3vw,2.5rem)}
+.fmt{padding:1.2rem 0;border-bottom:1px solid rgba(255,255,255,.1)}.fmt:last-child{border-bottom:none}
+.fmt-tag{font-family:var(--sora);font-size:.58rem;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--og);margin-bottom:.3rem}
+.fmt-t{font-family:var(--sora);font-weight:600;font-size:.98rem;margin-bottom:.3rem}
+.fmt-b{font-size:.84rem;color:rgba(255,255,255,.45);line-height:1.5}
+.fmt-m{display:flex;justify-content:space-between;margin-top:.5rem;gap:1rem}
+.fmt-f{font-size:.7rem;color:rgba(255,255,255,.28)}
+.fmt-k{font-family:var(--sora);font-weight:700;font-size:.8rem;color:var(--og);white-space:nowrap}
+.fmt-more{margin-top:.75rem}
+.fmt-more summary{font-family:var(--sora);font-size:.62rem;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--og);cursor:pointer;list-style:none;display:inline-flex;align-items:center;gap:.45rem;transition:color .2s}
+.fmt-more summary::-webkit-details-marker{display:none}
+.fmt-more summary::after{content:'+';font-family:var(--sora);font-size:.95rem;font-weight:700;line-height:1}
+.fmt-more[open] summary::after{content:'\2212'}
+.fmt-more summary:hover{color:var(--og-l)}
+.fmt-more .more-body{font-size:.82rem;color:rgba(255,255,255,.5);line-height:1.62;margin-top:.7rem;padding-top:.7rem;border-top:1px dashed rgba(240,83,28,.28)}
+.fmt-more .more-body b{color:var(--og);font-weight:600}
+
+
+/* OFFRE */
+.oh{display:grid;grid-template-columns:1fr 1fr;gap:clamp(2rem,6vw,5rem);align-items:end;margin-bottom:clamp(2rem,3.5vw,3rem)}
+.og2{display:grid;grid-template-columns:1.05fr 1fr;gap:clamp(2.5rem,6vw,5rem);align-items:start}
+.oc{background:var(--ink);color:#fff;border-radius:3px;overflow:hidden}
+.oc-h{padding:clamp(1.75rem,3.5vw,2.5rem);background:linear-gradient(125deg,var(--og),var(--og-d));position:relative;overflow:hidden}
+.oc-h::after{content:'';position:absolute;bottom:-3rem;right:-1.5rem;width:10rem;height:10rem;border-radius:50%;border:1.5px solid rgba(255,255,255,.16)}
+.oc-hl{font-family:var(--sora);font-size:.6rem;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:rgba(255,255,255,.7);margin-bottom:.5rem;position:relative}
+.oc-ht{font-family:var(--sora);font-weight:800;font-size:clamp(1.4rem,3vw,1.8rem);letter-spacing:-.03em;line-height:1.05;margin-bottom:.3rem;position:relative}
+.oc-hs{font-size:.85rem;color:rgba(255,255,255,.7);font-style:italic;position:relative}
+.oc-b{padding:clamp(1.5rem,3vw,2.25rem)}
+.op{display:grid;grid-template-columns:auto 1fr auto;gap:1.1rem;align-items:center;padding:1.15rem 0;border-bottom:1px solid rgba(255,255,255,.1)}
+.op:last-child{border-bottom:none}
+.op-i{width:2.4rem;height:2.4rem;border-radius:3px;background:rgba(240,83,28,.12);display:flex;align-items:center;justify-content:center;font-size:1rem;flex-shrink:0}
+.op-n{font-family:var(--sora);font-weight:600;font-size:.88rem;margin-bottom:.12rem}
+.op-d{font-size:.76rem;color:rgba(255,255,255,.4);line-height:1.4}
+.op-r{font-family:var(--sora);font-weight:800;font-size:1.15rem;color:var(--og);white-space:nowrap}
+.oc-note{margin-top:1.4rem;padding-left:1rem;border-left:2px solid var(--og);font-size:.8rem;color:rgba(255,255,255,.45);line-height:1.6}
+.opr{padding:clamp(1.25rem,2.5vw,1.6rem) 0;border-bottom:1px solid rgba(11,10,9,.12)}
+.opr:first-child{border-top:3px solid var(--ink)}
+.opr-h{display:flex;justify-content:space-between;align-items:center;gap:1rem;margin-bottom:.5rem;flex-wrap:wrap}
+.opr-n{font-family:var(--sora);font-weight:600;font-size:.98rem}
+.opr-tag{font-family:var(--sora);font-size:.58rem;font-weight:600;letter-spacing:.1em;text-transform:uppercase;padding:.22rem .65rem;border-radius:2px;background:rgba(240,83,28,.1);color:var(--og-d)}
+.opr-b{font-size:.86rem;color:var(--mut-d);line-height:1.6}
+
+/* DIFFUSION */
+.fh{display:grid;grid-template-columns:1fr 1fr;gap:clamp(2rem,6vw,5rem);align-items:end;margin-bottom:clamp(1.75rem,3vw,2.5rem)}
+.fbig{text-align:right}
+.fbig .n{font-family:var(--sora);font-weight:800;font-size:clamp(3rem,7vw,5rem);line-height:.85;letter-spacing:-.05em;color:var(--og)}
+.fbig .s{font-size:.82rem;color:var(--mut-d);margin-top:.5rem}
+.fch{display:grid;grid-template-columns:repeat(5,1fr);border-top:3px solid var(--ink)}
+.dc{padding:clamp(1.75rem,3vw,2.5rem) clamp(.85rem,1.5vw,1.25rem);border-right:1px solid rgba(11,10,9,.12)}
+.dc:last-child{border-right:none}
+.dc-n{font-family:var(--sora);font-weight:700;font-size:.82rem;margin-bottom:1rem;position:relative;padding-bottom:.6rem}
+.dc.hot .dc-n::after{content:'';position:absolute;left:0;bottom:0;width:1.5rem;height:2px;background:var(--og)}
+.dc-l{list-style:none;display:flex;flex-direction:column;gap:.4rem}
+.dc-l li{font-size:.78rem;color:var(--mut-d);line-height:1.4}
+
+/* TIMELINE */
+.th{display:grid;grid-template-columns:1fr 1fr;gap:clamp(2rem,6vw,5rem);align-items:end;margin-bottom:clamp(2rem,3.5vw,3rem)}
+.tl{display:grid;grid-template-columns:repeat(5,1fr);position:relative}
+.tl::before{content:'';position:absolute;top:7px;left:6%;right:6%;height:1px;background:linear-gradient(90deg,transparent,rgba(240,83,28,.3),transparent)}
+.tc{padding:0 clamp(.75rem,1.5vw,1.25rem);padding-top:2.2rem;position:relative}
+.tc:first-child{padding-left:0}.tc:last-child{padding-right:0}
+.td{position:absolute;top:0;left:50%;transform:translateX(-50%);width:14px;height:14px;border-radius:50%}
+.td.a{background:var(--og);box-shadow:0 0 0 5px rgba(240,83,28,.15)}
+.td.d{background:transparent;border:2px solid rgba(240,83,28,.4)}
+.tm{font-family:var(--sora);font-size:.6rem;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--og);margin-bottom:.4rem}
+.tt2{font-family:var(--sora);font-weight:600;font-size:.92rem;margin-bottom:.65rem}
+.tlist{list-style:none;display:flex;flex-direction:column;gap:.3rem}
+.tlist li{font-size:.76rem;color:rgba(255,255,255,.42);line-height:1.4}
+.tlist li::before{content:'· ';color:var(--og)}
+
+/* PLAN */
+.ph{display:grid;grid-template-columns:1fr 1fr;gap:clamp(2rem,6vw,5rem);align-items:end;margin-bottom:clamp(1.75rem,3vw,2.5rem)}
+.ps{display:grid;grid-template-columns:auto 1fr auto;gap:clamp(1.25rem,3vw,2.5rem);align-items:start;padding:clamp(2rem,3.5vw,2.75rem) 0;border-top:1px solid rgba(11,10,9,.12)}
+.ps:first-child{border-top:3px solid var(--ink)}
+.ps:hover .pn{-webkit-text-stroke-color:var(--og);text-stroke-color:var(--og)}
+.pn{font-family:var(--sora);font-weight:800;font-size:clamp(2.5rem,6vw,4.5rem);line-height:.8;letter-spacing:-.05em;color:transparent;-webkit-text-stroke:1.5px rgba(11,10,9,.25);text-stroke:1.5px rgba(11,10,9,.25);transition:-webkit-text-stroke-color .3s;min-width:clamp(3rem,9vw,6rem)}
+.pp{font-family:var(--sora);font-size:.6rem;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--og);margin-bottom:.45rem}
+.pt{font-family:var(--sora);font-weight:700;font-size:clamp(1.05rem,2vw,1.25rem);margin-bottom:.6rem}
+.pb{font-size:.9rem;color:var(--mut-d);line-height:1.65;max-width:60ch}
+.pa{text-align:right;white-space:nowrap}
+.pprice{font-family:var(--sora);font-weight:700;font-size:1rem;color:var(--og)}
+.pdur{font-size:.72rem;color:var(--mut);margin-top:.3rem}
+
+/* CLOSING */
+.close{min-height:88svh;display:flex;align-items:center;position:relative;overflow:hidden;background:var(--ink);padding:clamp(4rem,8vw,7rem) var(--pad)}
+.close-s{position:absolute;inset:0;background:
+  radial-gradient(ellipse 60% 55% at 82% 38%,rgba(240,83,28,.24) 0%,transparent 56%),
+  radial-gradient(ellipse 45% 45% at 15% 78%,rgba(193,60,14,.16) 0%,transparent 52%),
+  linear-gradient(165deg,#0B0A09,#1A0D04)}
+.close-seats{display:none}
+.close-in{position:relative;z-index:2;max-width:44ch}
+.close-h{font-family:var(--sora);font-weight:800;font-size:clamp(2.8rem,7vw,5.5rem);line-height:.88;letter-spacing:-.045em;text-transform:uppercase;margin-bottom:1.25rem}
+.close-h em{font-style:normal;color:var(--og)}
+.close-div{width:3rem;height:2px;background:var(--og);margin:1.75rem 0}
+.close-sub{font-size:1rem;font-weight:300;color:rgba(255,255,255,.55);line-height:1.75;margin-bottom:2.5rem;max-width:42ch}
+.close-c{margin-top:2.5rem;font-size:.8rem;color:rgba(255,255,255,.3)}
+.close-c a{color:rgba(255,255,255,.45);text-decoration:none;transition:color .2s}.close-c a:hover{color:var(--og)}
+
+/* FOOTER */
+.foot{background:#080706;padding:clamp(1.5rem,3vw,2rem) var(--pad);display:flex;justify-content:space-between;align-items:center;gap:1rem;flex-wrap:wrap;border-top:1px solid rgba(255,255,255,.06)}
+.fl{font-family:var(--sora);font-weight:700;font-size:.85rem;color:rgba(255,255,255,.35)}.fl i{color:var(--og);font-style:normal}
+.fc{font-size:.7rem;color:rgba(255,255,255,.2)}
+
+/* REVEAL */
+.rv{opacity:0;transform:translateY(1.75rem);transition:opacity .85s cubic-bezier(.2,1,.3,1),transform .85s cubic-bezier(.2,1,.3,1)}
+.rv.in{opacity:1;transform:none}
+.dl1{transition-delay:.07s}.dl2{transition-delay:.14s}.dl3{transition-delay:.21s}.dl4{transition-delay:.28s}
+@media(prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}}
+
+/* RESPONSIVE */
+@media(max-width:1024px){
+  .mani,.ag,.dh,.oh,.og2,.fh,.th,.ph{grid-template-columns:1fr}
+  .cpt,.cpt.flip{grid-template-columns:1fr;direction:ltr;gap:2.5rem}
+  .bk{grid-template-columns:1fr;border-top:3px solid rgba(255,255,255,.14)}
+  .bk-c{border-right:none;border-bottom:1px solid rgba(255,255,255,.1)}.bk-c:last-child{border-bottom:none}
+  .fch{grid-template-columns:1fr 1fr}.dc{border-bottom:1px solid rgba(11,10,9,.12)}
+  .tl{grid-template-columns:1fr 1fr}.tl::before{display:none}.tc{padding-bottom:2rem}
+  .fbig{text-align:left}
+}
+@media(max-width:680px){
+  .nav-m{display:none}.nav-bg{display:block}
+  .score{grid-template-columns:1fr 1fr}.score-c{border-bottom:1px solid rgba(255,255,255,.08)}
+  .ctx-r{grid-template-columns:auto 1fr;gap:1rem}.ctx-t{display:none}
+  .fch,.tl{grid-template-columns:1fr}
+  .ps{grid-template-columns:auto 1fr;gap:1.25rem}.pa{grid-column:2;text-align:left;margin-top:.5rem}
+  .op{grid-template-columns:auto 1fr;gap:.85rem}.op-r{grid-column:2;text-align:left}
+  .hero-bot{flex-direction:column;align-items:flex-start}
+}
+</style>
+</head>
+<body>
+
+<nav class="nav" id="nav">
+  <a href="#" class="nav-b"><span class="nav-ev">evelyne<i>.</i></span></a>
+  <ul class="nav-m">
+    <li><a href="#contexte">Contexte</a></li>
+    <li><a href="#dispositif">Dispositif</a></li>
+    <li><a href="#offre">Partenaires</a></li>
+    <li><a href="#diffusion">Diffusion</a></li>
+    <li><a href="#closing">Contact</a></li>
+  </ul>
+  <button class="nav-bg" aria-label="Menu">≡</button>
+</nav>
+
+<!-- HERO -->
+<header class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-seats"></div>
+  <div class="hero-slash"></div>
+  <div class="hero-slash2"></div>
+  <div class="hero-top">
+    <div class="hero-tag">Proposition de partenariat<span>evelyne. × Racing Club Narbonnais</span></div>
+    <div class="hero-ed">Pro D2<br>Saison 2026–2027</div>
+  </div>
+  <div class="hero-core">
+    <h1 class="hero-h1"><span class="a">Une agence.</span><br><span class="b">Un média.</span><br><span class="c">Un territoire.</span></h1>
+  </div>
+  <div class="hero-bot">
+    <p class="hero-lede">Écrire le prochain chapitre du Racing Club Narbonnais avec l'agence qui tient la plume de L'Indépendant.</p>
+    <div class="hero-cta">
+      <a href="#dispositif" class="btn btn-og">Voir le dispositif</a>
+      <a href="#closing" class="btn btn-l">Parlons-en</a>
+    </div>
+  </div>
+  <div class="score">
+    <div class="score-c"><div class="score-n">119</div><div class="score-l">ans histoire</div></div>
+    <div class="score-c"><div class="score-n">2×</div><div class="score-l">champion de France</div></div>
+    <div class="score-c"><div class="score-n">40K</div><div class="score-l">lecteurs / jour</div></div>
+    <div class="score-c"><div class="score-n">250</div><div class="score-l">partenaires</div></div>
+  </div>
+</header>
+
+<!-- LOCKUP -->
+<section class="lock">
+  <div class="lock-in">
+    <svg width="140" height="46" viewBox="0 0 140 46" fill="none" aria-label="evelyne.">
+      <text x="0" y="35" font-family="Sora,sans-serif" font-weight="700" font-size="32" fill="white" letter-spacing="-1.5">evelyne</text>
+      <circle cx="131" cy="32" r="5.5" fill="#F0531C"/>
+    </svg>
+    <span class="lock-x">×</span>
+    <svg width="64" height="76" viewBox="0 0 64 76" fill="none" aria-label="Racing Club Narbonnais">
+      <path d="M32 3 L60 14 L60 47 Q60 67 32 75 Q4 67 4 47 L4 14 Z" fill="url(#g)"/>
+      <path d="M32 3 L60 14 L60 47 Q60 67 32 75 Q4 67 4 47 L4 14 Z" fill="none" stroke="rgba(255,255,255,.18)" stroke-width="1"/>
+      <defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#C13C0E"/><stop offset="100%" stop-color="#F0531C"/></linearGradient></defs>
+      <rect x="4" y="29" width="56" height="17" fill="#0B0A09"/>
+      <text x="32" y="42" text-anchor="middle" font-family="Sora,sans-serif" font-weight="800" font-size="12" fill="white" letter-spacing="1.5">RCN</text>
+      <text x="32" y="61" text-anchor="middle" font-family="Lato,sans-serif" font-weight="700" font-size="9" fill="rgba(255,255,255,.75)" letter-spacing="1">1907</text>
+      <text x="14" y="25" font-family="Lato,sans-serif" font-size="7.5" fill="rgba(255,255,255,.85)">★★</text>
+      <text x="41" y="25" font-family="Lato,sans-serif" font-size="7.5" fill="rgba(255,255,255,.85)">★★</text>
+    </svg>
+    <span class="lock-x">×</span>
+    <svg width="120" height="48" viewBox="0 0 120 48" fill="none" aria-label="L'Indépendant">
+      <text x="0" y="16" font-family="Sora,sans-serif" font-weight="600" font-size="7.5" fill="#F0531C" letter-spacing="1">DEPUIS 1846</text>
+      <text x="0" y="37" font-family="Sora,sans-serif" font-weight="700" font-size="15" fill="white" letter-spacing="-.5">L'Indépendant</text>
+    </svg>
+  </div>
+</section>
+
+<!-- MANIFESTE -->
+<section class="sec dark" id="manifeste">
+  <div class="mani-ghost">01</div>
+  <div class="mani rv">
+    <div>
+      <div class="eb">Manifeste</div>
+      <blockquote class="mani-q">"Un club ne se résume pas à ses <em>résultats.</em>"
+        <cite class="mani-cite">— evelyne. · L'agence régie par les idées · Groupe La Dépêche</cite>
+      </blockquote>
+    </div>
+    <div class="mani-b">
+      <p>Le Racing Club Narbonnais est une histoire. Une identité. Une fierté audoise fondée en 1907, deux fois championne de France, neuf fois victorieuse du Challenge Yves du Manoir.</p>
+      <p>La montée en Pro D2 — conquise lors d'une finale renversante, <strong>23-20 après avoir été menés 20-3 à la mi-temps</strong> — n'est pas un aboutissement. C'est le début d'un nouveau chapitre.</p>
+      <p>Et les meilleurs chapitres, on les écrit avec les bonnes plumes. <strong>evelyne.</strong> est cette plume.</p>
+    </div>
+  </div>
+</section>
+
+<!-- CONTEXTE -->
+<section class="sec paper" id="contexte">
+  <div class="ctx-h rv">
+    <div class="eb">Contexte & enjeux</div>
+    <h2 class="tt">La montée crée une <span class="og">fenêtre de tir.</span></h2>
+    <p class="ld" style="margin-top:1.5rem">16 mai 2026. La finale que Narbonne n'était pas censé gagner. 23-20, retour de légende. Ce capital émotionnel doit être converti maintenant en actif économique durable.</p>
+  </div>
+  <div class="ctx-rows">
+    <div class="ctx-r rv"><div class="ctx-n">119</div><div><div class="ctx-u">ans d'histoire</div><div class="ctx-d">Fondé en 1907 · 2× champion de France · 9× vainqueur du Challenge Yves du Manoir</div></div><div class="ctx-t">Patrimoine</div></div>
+    <div class="ctx-r rv"><div class="ctx-n">250</div><div><div class="ctx-u">partenaires à massifier</div><div class="ctx-d">Ouverture aux TPE, PME, artisans et commerçants du territoire post-montée</div></div><div class="ctx-t">B2B</div></div>
+    <div class="ctx-r rv"><div class="ctx-n">40K</div><div><div class="ctx-u">lecteurs / jour · L'Indépendant</div><div class="ctx-d">Une amplification médiatique native qu'aucun autre club Pro D2 ne possède</div></div><div class="ctx-t">Média</div></div>
+    <div class="ctx-r rv"><div class="ctx-n">12K</div><div><div class="ctx-u">places · Parc des Sports</div><div class="ctx-d">Chaque match à domicile devient une fenêtre de tir commerciale et éditoriale</div></div><div class="ctx-t">Audience</div></div>
+  </div>
+</section>
+
+<!-- AGENCE -->
+<section class="sec dark" id="agence">
+  <div class="ag">
+    <div class="rv">
+      <div class="eb">Qui sommes-nous</div>
+      <h2 class="tt">evelyne. <span class="og">L'avantage</span> que personne n'a.</h2>
+      <p class="ld" style="margin-top:1.5rem">Agence de communication 360° basée en Occitanie. Et surtout : le seul partenariat opérationnel direct avec L'Indépendant, quotidien de l'Aude depuis 1846.</p>
+    </div>
+    <div class="rv dl2">
+      <div class="ag-p"><div class="ag-pn">01</div><div><div class="ag-pt">Agence créative 360°</div><div class="ag-pb">Stratégie, création, digital, print, événementiel, production vidéo — un interlocuteur, tous les supports.</div></div></div>
+      <div class="ag-p"><div class="ag-pn">02</div><div><div class="ag-pt">Partenaire L'Indépendant</div><div class="ag-pb">40 000 lecteurs / jour. Amplification print + digital + réseaux. Accès direct rédaction et annonceurs.</div></div></div>
+      <div class="ag-p"><div class="ag-pn">03</div><div><div class="ag-pt">Expert territoire audois</div><div class="ag-pb">PME, ETI, sport, tourisme, événementiel. On parle le langage du tissu économique local.</div></div></div>
+      <div class="ag-p"><div class="ag-pn">04</div><div><div class="ag-pt">Approche test & learn</div><div class="ag-pb">Dispositifs testables, mesure rapide, montée en puissance sur les résultats prouvés.</div></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- BENCHMARK -->
+<section class="sec dark2" id="benchmark">
+  <div class="rv">
+    <div class="eb">Benchmark international</div>
+    <h2 class="tt">Le sport <span class="og">se raconte.</span></h2>
+    <p class="ld" style="margin-top:1.25rem">Les meilleurs clubs ont compris qu'un contenu émotionnel bien construit vaut infiniment plus qu'un panneau en tribune.</p>
+  </div>
+  <div class="bk">
+    <div class="bk-c rv dl1"><div class="bk-tag">F1 × Netflix</div><div class="bk-n">×3</div><div class="bk-ns">audience mondiale après Drive to Survive</div><div class="bk-t">Le doc coulisses qui révolutionne un sport</div><p class="bk-b">Six Nations Full Contact (Netflix 2024) applique la même recette au rugby. L'émotion derrière les caméras vaut plus que le résultat.</p></div>
+    <div class="bk-c rv dl2"><div class="bk-tag">Northampton Saints</div><div class="bk-n">+40%</div><div class="bk-ns">engagement fans après docs immersifs</div><div class="bk-t">Premier club rugby à produire ses propres docs</div><p class="bk-b">Pré-saison, vestiaires, moments humains. Le club transformé en marque médiatique. Attractivité partenaires multipliée.</p></div>
+    <div class="bk-c rv dl3"><div class="bk-tag">Société Générale × LNR</div><div class="bk-n">×4</div><div class="bk-ns">valeur perçue vs. logo en tribune</div><div class="bk-t">La web série qui transforme les partenaires en personnages</div><p class="bk-b">"Terrain Favorable" : le partenaire devient personnage. Il diffuse lui-même le contenu à ses clients.</p></div>
+  </div>
+</section>
+
+<!-- DISPOSITIF -->
+<section class="sec dark" id="dispositif">
+  <div class="dh rv">
+    <div><div class="eb">Stratégie & dispositif</div><h2 class="tt">5 concepts. <span class="og">1 fil narratif.</span> 1 saison.</h2></div>
+    <p class="ld">Chaque concept est autonome et complémentaire. Ensemble, ils font du RCN un acteur économique, médiatique et culturel incontournable du territoire audois.</p>
+  </div>
+  <div class="cpt rv">
+    <div>
+      <div class="cpt-n">01</div><div class="cpt-tag">Web série officielle</div><h3 class="cpt-t">Orange & Noir.</h3>
+      <p class="cpt-d">La narration qui manquait au rugby narbonnais. Une série qui raconte le club de l'intérieur — joueurs, staff, partenaires, territoire. 12 épisodes, une saison entière à vivre.</p>
+      <ul class="cpt-l"><li>Entraînements, vestiaires, déplacements, match day — sans filtre</li><li>Portraits croisés joueurs & partenaires locaux</li><li>Diffusion YouTube · Instagram · Facebook · L'Indépendant digital</li><li>Chaque épisode = actif de communication offert au partenaire</li></ul>
+    </div>
+    <div class="cpt-v">
+      <div class="fmt"><div class="fmt-tag">Format A — Mensuel</div><div class="fmt-t">Dans les coulisses.</div><div class="fmt-b">4–6 min. Entraînements, vestiaires, match day. La vie vraie — sans filtre.</div><div class="fmt-m"><span class="fmt-f">Production mensuelle</span><span class="fmt-k">×12 / saison</span></div><details class="fmt-more"><summary>En savoir plus</summary><div class="more-body"><b>Orientation stratégique :</b> créer de l'attachement durable. En montrant le travail invisible — préparation physique, choix tactiques, vie de groupe — on transforme des spectateurs en supporters et des supporters en ambassadeurs. Le format sert aussi le recrutement sportif : un joueur ciblé se projette plus facilement dans un club qui sait raconter son quotidien. Pensé YouTube (format long, SEO) avec déclinaisons verticales pour Reels et TikTok.</div></details></div>
+      <div class="fmt"><div class="fmt-tag">Format B — Bi-mensuel</div><div class="fmt-t">Pourquoi je joue ce jeu ?</div><div class="fmt-b">2–3 min. 1 joueur + 1 partenaire. Leur histoire commune, pourquoi ce club les unit.</div><div class="fmt-m"><span class="fmt-f">Bi-mensuel</span><span class="fmt-k">×20 / saison</span></div><details class="fmt-more"><summary>En savoir plus</summary><div class="more-body"><b>Orientation stratégique :</b> faire du partenaire un personnage, pas un logo. En croisant un joueur et un dirigeant local autour d'une même passion, on crée un contenu que le partenaire diffuse lui-même à son réseau — un actif de communication offert qui démultiplie la portée. C'est le levier central pour valoriser les budgets partenariats auprès des PME du territoire.</div></details></div>
+      <div class="fmt"><div class="fmt-tag">Format C — Événementiel</div><div class="fmt-t">Match day special.</div><div class="fmt-b">60–90 sec. Atmosphère, avant-match, réactions. Diffusion dans les 2h.</div><div class="fmt-m"><span class="fmt-f">Chaque match domicile</span><span class="fmt-k">×15 / saison</span></div><details class="fmt-more"><summary>En savoir plus</summary><div class="more-body"><b>Orientation stratégique :</b> capitaliser sur l'instant. L'émotion d'un match a une durée de vie courte sur les réseaux. En publiant dans les 2h, on capte le pic d'engagement, on alimente la conversation locale et on installe un rendez-vous régulier qui fidélise l'audience entre deux matchs.</div></details></div>
+    </div>
+  </div>
+  <div class="cpt flip rv">
+    <div class="cpt-v">
+      <div class="fmt"><div class="fmt-tag">Cercle 1907</div><div class="fmt-t">Newsletter « 1907 Business »</div><div class="fmt-b">Actualité économique, portrait membre, opportunités B2B, agenda. Mensuelle, rédigée par evelyne.</div><div class="fmt-m"><span class="fmt-f">Mensuelle</span><span class="fmt-k">Encart L'Indépendant</span></div><details class="fmt-more"><summary>En savoir plus</summary><div class="more-body"><b>Orientation stratégique :</b> structurer la communauté d'affaires autour du club. Le Cercle 1907 transforme une base de 250 partenaires en réseau actif et animé. Objectif : augmenter le taux de renouvellement des partenariats, créer des opportunités B2B entre membres, et faire du club un lieu de business autant qu'un lieu de sport.</div></details></div>
+      <div class="fmt"><div class="fmt-tag">Village Racing</div><div class="fmt-t">Avant-match expérientiel</div><div class="fmt-b">Marché artisans & producteurs, animations, joueurs. Identité + signalétique + contenus live.</div><div class="fmt-m"><span class="fmt-f">Chaque match domicile</span><span class="fmt-k">2h avant le coup d'envoi</span></div><details class="fmt-more"><summary>En savoir plus</summary><div class="more-body"><b>Orientation stratégique :</b> faire vivre l'avant-match comme une expérience. Le Village allonge le temps de présence au stade, augmente les revenus annexes (restauration, boutique) et offre une vitrine concrète aux commerçants partenaires. C'est aussi un terrain de recrutement naturel de nouveaux partenaires.</div></details></div>
+      <div class="fmt"><div class="fmt-tag">Afterworks Cercle 1907</div><div class="fmt-t">Filmés → LinkedIn 48h</div><div class="fmt-b">Chaque afterwork filmé. Highlights diffusés sur LinkedIn dans les 48h — signal fort pour non-membres.</div><div class="fmt-m"><span class="fmt-f">Trimestriel min.</span><span class="fmt-k">×4 min / an</span></div><details class="fmt-more"><summary>En savoir plus</summary><div class="more-body"><b>Orientation stratégique :</b> rendre visible le réseau. Filmer les afterworks et diffuser les temps forts sur LinkedIn sous 48h crée une preuve sociale : les non-membres voient ce qu'ils manquent. C'est un moteur d'adhésion au Cercle 1907 et un format idéal pour les dirigeants, très actifs sur LinkedIn.</div></details></div>
+    </div>
+    <div>
+      <div class="cpt-n">02·03</div><div class="cpt-tag">Hub business + Avant-match</div><h3 class="cpt-t">Cercle 1907 & Village Racing.</h3>
+      <p class="cpt-d">Le club comme hub économique local. Le Cercle 1907 est la chambre de résonance économique du territoire audois. Le Village Racing transforme l'avant-match en levier business direct.</p>
+      <ul class="cpt-l"><li>Newsletter mensuelle « 1907 Business »</li><li>Carte membre digitale + accès coulisses exclusifs</li><li>Annuaire en ligne des 250 partenaires</li><li>Encart mensuel L'Indépendant — page Économie</li><li>Village Racing : identité + signalétique + capsule J+1</li></ul>
+    </div>
+  </div>
+  <div class="cpt rv">
+    <div>
+      <div class="cpt-n">04·05</div><div class="cpt-tag">Hub média + L'agence du club</div><h3 class="cpt-t">rcn.lindependant.fr & Offre partenaires.</h3>
+      <p class="cpt-d">Aucun club Pro D2 ne dispose d'un sous-domaine natif chez son quotidien territorial. En parallèle : une offre de communication privilégiée pour tous les partenaires du club.</p>
+      <ul class="cpt-l"><li>Sous-domaine rcn.lindependant.fr — actu, résultats, web série</li><li>40 000 lecteurs/jour dès J1 — trafic SEO qualifié</li><li>Site RCN repensé — hub éditorial + vitrine 250 partenaires</li><li>Tarifs préférentiels evelyne pour tous les partenaires RCN</li></ul>
+    </div>
+    <div class="cpt-v">
+      <div class="fmt"><div class="fmt-tag">Concept 04 — Sous-domaine</div><div class="fmt-t">rcn.lindependant.fr</div><div class="fmt-b">Page dédiée RCN sur lindependant.fr. Actu, résultats, web série. 40 000 lecteurs / jour dès J1.</div><div class="fmt-m"><span class="fmt-f">Lancement sept. 2026</span><span class="fmt-k">40K lect./j</span></div><details class="fmt-more"><summary>En savoir plus</summary><div class="more-body"><b>Orientation stratégique :</b> posséder son audience. En s'appuyant sur rcn.lindependant.fr, le club ne loue plus de la visibilité — il construit un média propre, référencé et mesurable. Chaque contenu nourrit le SEO, la base de données fans et la valeur des espaces partenaires. Un actif que personne d'autre en Pro D2 ne possède.</div></details></div>
+      <div class="fmt"><div class="fmt-tag">Concept 05 — L'agence du club</div><div class="fmt-t">Tarifs préférentiels partenaires</div><div class="fmt-b">Remise commerciale evelyne réservée aux partenaires signataires RCN. Création, digital, vidéo, conseil.</div><div class="fmt-m"><span class="fmt-f">Dès la signature</span><span class="fmt-k">−15% à −25%</span></div><details class="fmt-more"><summary>En savoir plus</summary><div class="more-body"><b>Orientation stratégique :</b> rendre le partenariat rentable au-delà du sponsoring. En offrant un accès privilégié à l'agence, le club ajoute une valeur concrète et mesurable à chaque contrat — un argument différenciant pour signer et fidéliser les partenaires, et une source de revenus complémentaire pour evelyne.</div></details></div>
+    </div>
+  </div>
+</section>
+
+<!-- OFFRE -->
+<section class="sec paper" id="offre">
+  <div class="oh rv">
+    <div><div class="eb">Avantage exclusif partenaires RCN</div><h2 class="tt">Partenaire du club, <span class="og">tarif préférentiel</span> evelyne.</h2></div>
+    <p class="ld">Être partenaire du Racing Club Narbonnais, c'est aussi accéder à l'agence de communication du club à des conditions privilégiées — une remise commerciale sur l'ensemble des prestations evelyne.</p>
+  </div>
+  <div class="og2 rv">
+    <div class="oc">
+      <div class="oc-h">
+        <div class="oc-hl">Réservé aux partenaires signataires RCN</div>
+        <div class="oc-ht">Tarifs préférentiels evelyne.</div>
+        <div class="oc-hs">Remise commerciale sur toutes les prestations agence</div>
+      </div>
+      <div class="oc-b">
+        <div class="op"><div class="op-i">🛡️</div><div><div class="op-n">Pack Starter</div><div class="op-d">TPE · artisans · commerçants Village Racing · Création graphique, print, réseaux</div></div><div class="op-r">−15%</div></div>
+        <div class="op"><div class="op-i">⚡</div><div><div class="op-n">Pack Business</div><div class="op-d">PME · membres Cercle 1907 · Digital complet, campagnes, production vidéo</div></div><div class="op-r">−20%</div></div>
+        <div class="op"><div class="op-i">🏆</div><div><div class="op-n">Pack Premium</div><div class="op-d">Grands partenaires · Stratégie, branding, refonte site, media planning</div></div><div class="op-r">−25%</div></div>
+        <div class="op"><div class="op-i">📡</div><div><div class="op-n">+ Amplification L'Indépendant</div><div class="op-d">evelyne coordonne votre visibilité aux tarifs négociés groupe — inclus en B & C</div></div><div class="op-r">Inclus</div></div>
+        <div class="oc-note">Ces remises s'appliquent sur les tarifs standards des prestations evelyne, réservées exclusivement aux entreprises partenaires signataires du RCN, sur toute la durée du partenariat.</div>
+      </div>
+    </div>
+    <div>
+      <div class="eb" style="color:var(--og-d)">Prestations couvertes</div>
+      <div>
+        <div class="opr"><div class="opr-h"><div class="opr-n">Création & Identité visuelle</div><div class="opr-tag">Tous profils</div></div><div class="opr-b">Logo, charte graphique, supports print (flyers, affiches, brochures, PLV), visuels réseaux sociaux. Fichiers prêts à l'emploi.</div></div>
+        <div class="opr"><div class="opr-h"><div class="opr-n">Digital & Réseaux sociaux</div><div class="opr-tag">Business +</div></div><div class="opr-b">Gestion des réseaux, contenus, campagnes Meta & Google Ads, refonte ou création de site web. Pilotage mensuel avec reporting.</div></div>
+        <div class="opr"><div class="opr-h"><div class="opr-n">Production vidéo & Photo</div><div class="opr-tag">Business +</div></div><div class="opr-b">Tournage, montage, motion design. Film institutionnel, spot, capsules. Même équipe que la web série RCN.</div></div>
+        <div class="opr"><div class="opr-h"><div class="opr-n">Amplification L'Indépendant</div><div class="opr-tag">Premium</div></div><div class="opr-b">evelyne coordonne votre visibilité dans L'Indépendant — publi-rédactionnel, encart, article partenaire. Tarifs négociés groupe.</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- DIFFUSION -->
+<section class="sec dark2" id="diffusion">
+  <div class="fh rv">
+    <div><div class="eb">Diffusion Média 360°</div><h2 class="tt">L'avantage que <span class="og">personne n'a</span> en Pro D2.</h2></div>
+    <div class="fbig"><div class="n">40 000</div><div class="s">lecteurs / jour · L'Indépendant · Aude + P.-O.</div></div>
+  </div>
+  <div class="fch rv">
+    <div class="dc hot"><div class="dc-n">Digital</div><ul class="dc-l"><li>Instagram · Facebook · TikTok</li><li>LinkedIn B2B Cercle 1907</li><li>YouTube web série</li><li>Site hub éditorial RCN</li><li>Newsletter fans + partenaires</li></ul></div>
+    <div class="dc hot"><div class="dc-n">L'Indépendant</div><ul class="dc-l"><li>1 page sport / semaine match</li><li>Hors-série lancement saison</li><li>Encart Cercle 1907 mensuel</li><li>Portraits joueurs & staff</li><li>rcn.lindependant.fr</li></ul></div>
+    <div class="dc"><div class="dc-n">Affichage</div><ul class="dc-l"><li>Panneaux 4×3 axe narbonnais</li><li>Visuels coordonnés campagnes</li><li>Match day visible en ville</li><li>Village Racing signalétique</li></ul></div>
+    <div class="dc"><div class="dc-n">Radio</div><ul class="dc-l"><li>Spots jours de match</li><li>Interviews joueurs / staff</li><li>Activations audio partenaires</li><li>Relais digital</li></ul></div>
+    <div class="dc"><div class="dc-n">RP + Presse</div><ul class="dc-l"><li>L'Indépendant (partenaire)</li><li>Midi Libre relais</li><li>Dossiers de presse evelyne</li><li>Coordination LNR media</li></ul></div>
+  </div>
+</section>
+
+<!-- TIMELINE -->
+<section class="sec dark" id="timeline">
+  <div class="th rv">
+    <div><div class="eb">Calendrier saison 2026–2027</div><h2 class="tt">La saison <span class="og">comme récit.</span></h2></div>
+    <p class="ld">Chaque temps fort est un chapitre. Chaque match est une occasion de contenu. Chaque partenaire est un personnage de l'histoire du club.</p>
+  </div>
+  <div class="tl rv">
+    <div class="tc"><div class="td a"></div><div class="tm">Juil–Août 26</div><div class="tt2">Lancement</div><ul class="tlist"><li>Pilotes web série</li><li>Identité Cercle 1907</li><li>rcn.lindependant.fr</li></ul></div>
+    <div class="tc"><div class="td d"></div><div class="tm">Septembre 26</div><div class="tt2">Reprise Pro D2</div><ul class="tlist"><li>1er match domicile</li><li>Village Racing #1</li><li>Orange & Noir Ép. 01</li></ul></div>
+    <div class="tc"><div class="td d"></div><div class="tm">Oct–Nov</div><div class="tt2">Montée en puissance</div><ul class="tlist"><li>Derby Aude</li><li>Campagne abonnements</li><li>Partenaires en avant</li></ul></div>
+    <div class="tc"><div class="td d"></div><div class="tm">Déc–Janv</div><div class="tt2">Fin d'année</div><ul class="tlist"><li>Gala Cercle 1907</li><li>Hors-série L'Indépendant</li><li>Doc mi-saison</li></ul></div>
+    <div class="tc"><div class="td a"></div><div class="tm">Fév–Mai 27</div><div class="tt2">Climax saison</div><ul class="tlist"><li>Campagne playoffs</li><li>Contenu émotionnel peak</li><li>Mini-doc fin de saison</li></ul></div>
+  </div>
+</section>
+
+<!-- PLAN -->
+<section class="sec paper" id="plan">
+  <div class="ph rv">
+    <div><div class="eb">Plan d'action · Premiers mouvements</div><h2 class="tt">On commence <span class="og">vite.</span></h2></div>
+    <p class="ld">Test · Mesure · Déploiement. On embarque rapidement sur des dispositifs testables, on mesure ce qui marche, on monte en puissance.</p>
+  </div>
+  <div>
+    <div class="ps rv"><div class="pn">01</div><div><div class="pp">Juillet — Août 2026</div><div class="pt">Web série Orange & Noir : 2 séquences pilotes</div><div class="pb">1 séquence coulisses pré-saison + 1 portrait croisé avec un partenaire historique. Tournage, montage, diffusion, reporting. La production fonctionne par séquence mensuelle — décision de poursuivre la saison complète à l'issue des pilotes.</div></div><div class="pa"><div class="pprice">3 – 5 K€ HT</div><div class="pdur">/ séquence · mensuel</div></div></div>
+    <div class="ps rv"><div class="pn">02</div><div><div class="pp">Août 2026</div><div class="pt">Identité Cercle 1907 + lancement digital</div><div class="pb">Naming, charte visuelle, template newsletter, page LinkedIn dédiée. Le Cercle existe avant la reprise — signal fort pour partenaires existants et entrants.</div></div><div class="pa"><div class="pprice">2 – 3 K€ HT</div><div class="pdur">3 semaines</div></div></div>
+    <div class="ps rv"><div class="pn">03</div><div><div class="pp">Septembre 2026</div><div class="pt">rcn.lindependant.fr + vitrine partenaires</div><div class="pb">Lancement du sous-domaine RCN sur lindependant.fr + Page Partenaires repensée sur le site club. Signal fort dès le 1er match Pro D2 à domicile.</div></div><div class="pa"><div class="pprice">3 – 5 K€ HT</div><div class="pdur">4 semaines</div></div></div>
+  </div>
+</section>
+
+<!-- CLOSING -->
+<section class="close" id="closing">
+  <div class="close-s"></div><div class="close-seats"></div>
+  <div class="bleed-beam" style="right:28%;height:65%"></div>
+  <div class="close-in">
+    <div class="eb rv">Écrire l'histoire ensemble</div>
+    <h2 class="close-h rv dl1"><em>119 ans</em> d'histoire. Le prochain chapitre est maintenant.</h2>
+    <div class="close-div rv dl2"></div>
+    <p class="close-sub rv dl2">Le Racing Club Narbonnais a la matière — l'histoire, l'émotion, le territoire. evelyne a les outils, le réseau médiatique et la créativité pour en faire un actif économique durable. Il ne manque qu'une décision.</p>
+    <div class="hero-cta rv dl3">
+      <a href="mailto:contact@evelyne-agence.fr" class="btn btn-og">Parlons-en →</a>
+      <a href="#dispositif" class="btn btn-l">Revoir le dispositif</a>
+    </div>
+    <p class="close-c rv dl4"><a href="mailto:contact@evelyne-agence.fr">contact@evelyne-agence.fr</a> · <a href="#">evelyne-agence.fr</a> · Groupe La Dépêche · L'Indépendant</p>
+  </div>
+</section>
+
+<footer class="foot">
+  <div class="fl">evelyne<i>.</i> · Groupe La Dépêche</div>
+  <div class="fc">Proposition confidentielle · RCN Pro D2 · Saison 2026–2027</div>
+</footer>
+
+<script>
+const nav=document.getElementById('nav');
+addEventListener('scroll',()=>nav.classList.toggle('on',scrollY>60),{passive:true});
+const obs=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');obs.unobserve(e.target)}}),{threshold:.08,rootMargin:'0px 0px -30px 0px'});
+document.querySelectorAll('.rv').forEach(el=>obs.observe(el));
+const bg=document.querySelector('.nav-bg');
+if(bg)bg.addEventListener('click',()=>{const m=document.querySelector('.nav-m');const open=m.style.display==='flex';m.style.cssText=open?'':'display:flex;position:fixed;flex-direction:column;top:62px;right:var(--pad);background:rgba(11,10,9,.97);padding:1.5rem;border-radius:4px;gap:1rem'});
+</script>
+</body>
+</html>
